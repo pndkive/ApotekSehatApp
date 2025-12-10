@@ -32,9 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.example.apoteksehatapp.data.Medicine
-import com.example.apoteksehatapp.data.SupabaseClient
-import com.example.apoteksehatapp.viewmodel.MedicineViewModel
 import io.github.jan.supabase.gotrue.auth
 
 @OptIn(ExperimentalMaterial3Api::class)
