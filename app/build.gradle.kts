@@ -2,17 +2,17 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.0"
+    alias(libs.plugins.kotlin.serialization) // Wajib buat data Supabase
 }
 
 android {
-    namespace = "com.example.apoteksehatapp"
-    compileSdk = 36
+    namespace = "com.example.apoteksehatapp" // SESUAI SCREENSHOT
+    compileSdk = 34 // Atau 35/36 tergantung update android studio, defaultnya aman
 
     defaultConfig {
         applicationId = "com.example.apoteksehatapp"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
@@ -29,11 +29,11 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "1.8"
     }
     buildFeatures {
         compose = true
@@ -41,7 +41,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -50,6 +49,32 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+
+    // -- INI LIBRARY TAMBAHAN DARI DOSEN --
+
+    // Serialization (Penting!)
+    implementation(libs.kotlinx.serialization.json)
+
+    // Supabase (Database & Auth)
+    implementation(platform(libs.supabase.bom))
+    implementation(libs.supabase.gotrue)
+    implementation(libs.supabase.postgrest)
+    implementation(libs.supabase.storage)
+
+    // Ktor (Engine buat Supabase)
+    implementation(libs.ktor.client.cio)
+
+    // Coil (Gambar)
+    implementation(libs.coil.compose)
+
+    // Navigasi & ViewModel
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    // Icon tambahan (Optional, jaga-jaga kalau icon kurang)
+    implementation("androidx.compose.material:material-icons-extended:1.6.8")
+
+    // Testing (Bawaan)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -57,20 +82,4 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-
-    // Supabase
-    implementation("io.github.jan-tennert.supabase:postgrest-kt:2.5.0")
-    implementation("io.github.jan-tennert.supabase:storage-kt:2.5.0")
-    implementation("io.github.jan-tennert.supabase:gotrue-kt:2.5.0")
-    implementation("io.github.jan-tennert.supabase:realtime-kt:2.5.0")
-
-
-    implementation("io.ktor:ktor-client-cio:2.3.12")
-
-    implementation("io.coil-kt:coil-compose:2.4.0")
-
-    implementation("androidx.navigation:navigation-compose:2.7.7")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2")
-
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 }
